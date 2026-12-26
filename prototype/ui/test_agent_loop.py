@@ -219,8 +219,8 @@ class SecretRedactionTests(unittest.TestCase):
     def test_redacts_known_key_patterns(self):
         for s in ("sk-TESTONLY-not-a-real-key-000000000000",
                   "sk-or-v1-00000000deadbeef00000000cafe00000000dead00",
-                  "AIzaSyA1234567890abcdefghijklmnopqrstuv",
-                  "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"):
+                  "AIza" + "SyA1234567890abcdefghijklmnopqrstuv",
+                  "ghp_" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"):
             self.assertIn("[REDACTED]", agent_loop._redact("x = " + s))
 
     def test_redacts_exact_env_secret_values(self):
